@@ -13,6 +13,7 @@ use App\Contracts\CalendarSystem;
 use App\Enums\CalendarSystemEnum;
 use Carbon\CarbonImmutable;
 use IntlCalendar;
+use Override;
 
 /**
  * A calendar ICU computes with arithmetic rules. Those rules can still be wrong in one ICU version
@@ -39,17 +40,20 @@ abstract class IntlBackedCalendar implements CalendarSystem
     abstract public function dayAndMonth(int $day, int $month, bool $isLeapMonth, ?int $year): string;
 
     /** @return array{CarbonImmutable, CarbonImmutable} */
+    #[Override]
     public function supportedRange(): array
     {
         return [CarbonImmutable::parse(self::FIRST_DAY, 'UTC'), CarbonImmutable::parse(self::LAST_DAY, 'UTC')];
     }
 
+    #[Override]
     public function hasLeapMonths(): bool
     {
         return false;
     }
 
     /** @return list<array{month: int, isLeapMonth: bool, days: int}> */
+    #[Override]
     public function monthsOf(int $year): array
     {
         if ($year < 1 || $year > 9999) {
@@ -78,6 +82,7 @@ abstract class IntlBackedCalendar implements CalendarSystem
         return $months;
     }
 
+    #[Override]
     public function toGregorian(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         foreach ($this->monthsOf($year) as $candidate) {
@@ -107,6 +112,7 @@ abstract class IntlBackedCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
         [$first, $last] = $this->supportedRange();
@@ -127,6 +133,7 @@ abstract class IntlBackedCalendar implements CalendarSystem
         );
     }
 
+    #[Override]
     public function occurrenceIn(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         foreach ($this->monthsOf($year) as $candidate) {
@@ -138,6 +145,7 @@ abstract class IntlBackedCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function format(CalendarDate $date): string
     {
         if ($date->month === null || $date->day === null) {

@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List where a possession was kept, unknown arrival first, then oldest first. The stay with no left day is where it is now.')]
 #[IsReadOnly]
@@ -43,6 +44,7 @@ class ListPossessionLocationStays extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

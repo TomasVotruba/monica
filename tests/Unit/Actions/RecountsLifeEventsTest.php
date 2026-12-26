@@ -25,6 +25,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -40,6 +41,7 @@ final class RecountsLifeEventsTest extends TestCase
 
     private LifeEventType $meal;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

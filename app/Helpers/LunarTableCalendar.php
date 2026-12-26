@@ -12,6 +12,7 @@ namespace App\Helpers;
 use App\Contracts\CalendarSystem;
 use App\Enums\CalendarSystemEnum;
 use Carbon\CarbonImmutable;
+use Override;
 
 /**
  * A lunar calendar read from a published table rather than computed, because ICU's computation
@@ -31,6 +32,7 @@ abstract class LunarTableCalendar implements CalendarSystem
     abstract protected function calendar(): CalendarSystemEnum;
 
     /** @return array{CarbonImmutable, CarbonImmutable} */
+    #[Override]
     public function supportedRange(): array
     {
         return [
@@ -39,12 +41,14 @@ abstract class LunarTableCalendar implements CalendarSystem
         ];
     }
 
+    #[Override]
     public function hasLeapMonths(): bool
     {
         return array_any(static::YEARS, fn (array $year): bool => $year[2] !== 0);
     }
 
     /** @return list<array{month: int, isLeapMonth: bool, days: int}> */
+    #[Override]
     public function monthsOf(int $year): array
     {
         if (! isset(static::YEARS[$year])) {
@@ -72,6 +76,7 @@ abstract class LunarTableCalendar implements CalendarSystem
         return $months;
     }
 
+    #[Override]
     public function mayExist(int $month, bool $isLeapMonth, int $day): bool
     {
         if ($isLeapMonth && ! $this->hasLeapMonths()) {
@@ -81,6 +86,7 @@ abstract class LunarTableCalendar implements CalendarSystem
         return $month >= 1 && $month <= 12 && $day >= 1 && $day <= 30;
     }
 
+    #[Override]
     public function toGregorian(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         $offset = 0;
@@ -100,6 +106,7 @@ abstract class LunarTableCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
         $isoDate = $date->toDateString();
@@ -125,6 +132,7 @@ abstract class LunarTableCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function occurrenceIn(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         foreach ($this->monthsOf($year) as $candidate) {

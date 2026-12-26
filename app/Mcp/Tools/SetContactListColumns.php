@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Set the columns the people screen of a vault shows beside the name.')]
 #[IsReadOnly(false)]
@@ -42,6 +43,7 @@ class SetContactListColumns extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

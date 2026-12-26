@@ -13,6 +13,7 @@ use App\Actions\ReleaseSubscriptionSchedule;
 use App\Helpers\StripeCatalogue;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
@@ -23,6 +24,7 @@ final class ReleaseSubscriptionScheduleTest extends TestCase
 
     private FakeStripeClient $stripe;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -13,6 +13,7 @@ use App\Models\TelegramWebhookRegistration;
 use App\ViewModels\Admin\TelegramRegistrationPanel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\URL;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -20,6 +21,7 @@ final class TelegramRegistrationPanelTest extends TestCase
 {
     use RefreshDatabase;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

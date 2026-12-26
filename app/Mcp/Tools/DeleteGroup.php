@@ -20,6 +20,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Delete a group; its people stay. restore-group brings it back.')]
 #[IsReadOnly(false)]
@@ -58,6 +59,7 @@ class DeleteGroup extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

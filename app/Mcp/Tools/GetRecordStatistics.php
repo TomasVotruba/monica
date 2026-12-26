@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Count the records of one kind in a vault by template and version, with archived and outdated counts.')]
 #[IsReadOnly]
@@ -43,6 +44,7 @@ class GetRecordStatistics extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

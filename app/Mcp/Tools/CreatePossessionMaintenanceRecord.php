@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Record one job done on a possession. Record a new one for every job rather than changing an earlier one.')]
 #[IsReadOnly(false)]
@@ -44,6 +45,7 @@ class CreatePossessionMaintenanceRecord extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

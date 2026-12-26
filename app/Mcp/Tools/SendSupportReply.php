@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Admin: reply to a support request. Emails the user, shows in their request, signed with your name. Status becomes waiting_on_user unless given.')]
 #[IsReadOnly(false)]
@@ -51,6 +52,7 @@ class SendSupportReply extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

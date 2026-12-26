@@ -21,6 +21,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Edit the user\'s testimonial and resubmit it with new consent; any approval is lost. A published version stays online until an admin removes it. No new photo.')]
 #[IsReadOnly(false)]
@@ -49,6 +50,7 @@ class ReviseTestimonial extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Write a Knowledge note. Without a folder it goes to the first one. A note links to no contact, possession or other note.')]
 #[IsReadOnly(false)]
@@ -46,6 +47,7 @@ class CreateKnowledgeNote extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

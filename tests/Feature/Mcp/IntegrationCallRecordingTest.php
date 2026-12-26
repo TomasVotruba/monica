@@ -30,6 +30,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Laravel\Mcp\Facades\Mcp;
 use Laravel\Mcp\Server\Tool;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Mcp\Servers\ServerWithFixtureTools;
 use Tests\TestCase;
@@ -46,6 +47,7 @@ final class IntegrationCallRecordingTest extends TestCase
 
     private Contact $contact;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

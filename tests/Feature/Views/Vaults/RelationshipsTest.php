@@ -16,6 +16,7 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\ContactViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -29,6 +30,7 @@ final class RelationshipsTest extends TestCase
 
     private Contact $judy;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

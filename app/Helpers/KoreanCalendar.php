@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Helpers;
 
 use App\Enums\CalendarSystemEnum;
+use Override;
 
 /**
  * The Korean calendar, lunar years 1900 to 2049, from the Korea Astronomy and Space Science
@@ -173,6 +174,7 @@ class KoreanCalendar extends ChineseCalendar
 
     protected const string END = '2050-01-23';
 
+    #[Override]
     protected function calendar(): CalendarSystemEnum
     {
         return CalendarSystemEnum::Korean;

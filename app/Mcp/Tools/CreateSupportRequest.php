@@ -21,6 +21,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Ask the support team of this instance for help. A person replies by email and in the request; the user is emailed a copy. No files.')]
 #[IsReadOnly(false)]
@@ -43,6 +44,7 @@ class CreateSupportRequest extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

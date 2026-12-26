@@ -21,6 +21,7 @@ use App\Notifications\AccessUnlocked;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Stripe\Exception\ApiErrorException;
 use Tests\Fixtures\Stripe\FakeStripeClient;
@@ -32,6 +33,7 @@ final class SettleOrderTest extends TestCase
 
     private FakeStripeClient $stripe;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

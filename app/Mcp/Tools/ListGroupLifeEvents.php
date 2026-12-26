@@ -20,6 +20,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List the life events of a group, newest first. Sensitive values need the sensitive fields scope. Change or delete one with update-life-event or delete-life-event.')]
 #[IsReadOnly]
@@ -52,6 +53,7 @@ class ListGroupLifeEvents extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $default = (int) config('monica.api_default_items_per_page');

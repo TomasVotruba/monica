@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List the timeline of a possession, newest first, undated last, across its transactions, insurance, valuations, provenance, maintenance, stays and loans.')]
 #[IsReadOnly]
@@ -44,6 +45,7 @@ class ListPossessionTimeline extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

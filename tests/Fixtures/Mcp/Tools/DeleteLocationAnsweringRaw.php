@@ -15,6 +15,7 @@ use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Tool;
+use Override;
 
 class DeleteLocationAnsweringRaw extends Tool
 {
@@ -30,6 +31,7 @@ class DeleteLocationAnsweringRaw extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

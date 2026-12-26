@@ -17,6 +17,7 @@ use App\Models\Contact;
 use App\Models\RelationshipType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Override;
 
 /**
  * Whether a contact has a relationship, optionally of one type, held one way round, with one
@@ -25,21 +26,25 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 class RelationshipCriterion implements FilterCriterion
 {
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         return [FilterOperatorEnum::Has, FilterOperatorEnum::DoesNotHave];
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         return FilterValueEnum::None;
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         return null;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $type = $condition->parameters['type'] ?? null;
@@ -67,6 +72,7 @@ class RelationshipCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $sides = $this->sides($condition, $scope);

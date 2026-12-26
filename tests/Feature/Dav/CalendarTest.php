@@ -21,6 +21,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Tests\Fixtures\Dav\Structure;
@@ -34,6 +35,7 @@ final class CalendarTest extends TestCase
 
     private string $key;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

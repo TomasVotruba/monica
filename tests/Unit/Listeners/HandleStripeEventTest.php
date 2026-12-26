@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Queue;
 use Laravel\Cashier\Events\WebhookHandled;
 use Laravel\Cashier\Events\WebhookReceived;
 use Laravel\Cashier\Subscription;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use Stripe\Exception\ApiErrorException;
@@ -41,6 +42,7 @@ final class HandleStripeEventTest extends TestCase
 
     private FakeStripeClient $stripe;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('The calendars a recurring date can be written in: id, name, first and last years in its own numbering, has leap months. The id is what calendars takes when writing a date.')]
 #[IsReadOnly]
@@ -35,6 +36,7 @@ class ListCalendars extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [];

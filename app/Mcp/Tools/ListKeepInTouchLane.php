@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List one Keep in touch lane of a vault: undecided is everybody without a rhythm, days those with a custom day count. meta.counts gives each lane\'s size. Move people with create-contact-rhythm, update-contact-rhythm or delete-contact-rhythm.')]
 #[IsReadOnly]
@@ -43,6 +44,7 @@ class ListKeepInTouchLane extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $default = (int) config('monica.api_default_items_per_page');

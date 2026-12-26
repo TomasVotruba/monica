@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Set a contact\'s Keep in touch rhythm. Refused for the user\'s own, archived, partial or deceased contacts, or when one is set.')]
 #[IsReadOnly(false)]
@@ -44,6 +45,7 @@ class CreateContactRhythm extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

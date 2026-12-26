@@ -22,6 +22,7 @@ use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -33,6 +34,7 @@ final class WriteGroupCardTest extends TestCase
 
     private Vault $vault;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

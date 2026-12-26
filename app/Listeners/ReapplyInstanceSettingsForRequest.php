@@ -12,10 +12,12 @@ namespace App\Listeners;
 use App\Helpers\InstanceSettings;
 use Illuminate\Contracts\Events\ShouldBeDiscovered;
 use Laravel\Octane\Events\RequestReceived;
+use Override;
 
 class ReapplyInstanceSettingsForRequest implements ShouldBeDiscovered
 {
     /** Registered in `config/octane.php`: discovery would run it twice. */
+    #[Override]
     public static function shouldBeDiscovered(): bool
     {
         return false;

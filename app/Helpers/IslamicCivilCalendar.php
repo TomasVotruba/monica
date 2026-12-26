@@ -19,11 +19,13 @@ use Override;
  */
 class IslamicCivilCalendar extends IntlBackedCalendar
 {
+    #[Override]
     protected function calendar(): CalendarSystemEnum
     {
         return CalendarSystemEnum::IslamicCivil;
     }
 
+    #[Override]
     protected function icuName(): string
     {
         return 'islamic-civil';
@@ -39,6 +41,7 @@ class IslamicCivilCalendar extends IntlBackedCalendar
         return $day <= ($month % 2 === 1 || $month === 12 ? 30 : 29);
     }
 
+    #[Override]
     public function dayAndMonth(int $day, int $month, bool $isLeapMonth, ?int $year): string
     {
         return match ($month) {
@@ -57,6 +60,7 @@ class IslamicCivilCalendar extends IntlBackedCalendar
         };
     }
 
+    #[Override]
     public function monthName(int $month, bool $isLeapMonth, ?int $year): string
     {
         return match ($month) {

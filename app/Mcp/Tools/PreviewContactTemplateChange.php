@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Preview what change-contact-template would do, changing nothing: answers set aside or restored, reminders stopped or resumed. Tell the person the result.')]
 #[IsReadOnly]
@@ -45,6 +46,7 @@ class PreviewContactTemplateChange extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

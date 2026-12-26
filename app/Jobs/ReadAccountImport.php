@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Traits\Localizable;
 use JsonMachine\Exception\JsonMachineException;
 use JsonMachine\Items;
+use Override;
 use Throwable;
 
 /**
@@ -112,16 +113,19 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         });
     }
 
+    #[Override]
     public function visitMonica(): void
     {
         new ReadMonicaFile(import: $this->import)->execute();
     }
 
+    #[Override]
     public function visitMonicaFour(): void
     {
         new ReadMonicaFourFile(import: $this->import)->execute();
     }
 
+    #[Override]
     public function visitVCard(): void
     {
         new ReadVCardFile(import: $this->import)->execute();

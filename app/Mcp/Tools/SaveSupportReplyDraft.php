@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Admin: save the draft reply of a support request without sending; nothing is emailed. One shared draft per request; saving replaces it. Send with send-support-reply-draft.')]
 #[IsReadOnly(false)]
@@ -50,6 +51,7 @@ class SaveSupportReplyDraft extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

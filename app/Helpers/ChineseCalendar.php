@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Helpers;
 
 use App\Enums\CalendarSystemEnum;
+use Override;
 
 /**
  * The Chinese calendar, lunar years 1901 to 2099, from the sxtwl tables, which agree with the
@@ -221,11 +222,13 @@ class ChineseCalendar extends LunarTableCalendar
 
     protected const string END = '2100-02-09';
 
+    #[Override]
     protected function calendar(): CalendarSystemEnum
     {
         return CalendarSystemEnum::Chinese;
     }
 
+    #[Override]
     public function monthName(int $month, bool $isLeapMonth, ?int $year): string
     {
         $name = match ($month) {
@@ -250,6 +253,7 @@ class ChineseCalendar extends LunarTableCalendar
         return __('leap :month', ['month' => $name]);
     }
 
+    #[Override]
     public function format(CalendarDate $date): string
     {
         if ($date->month === null || $date->day === null) {

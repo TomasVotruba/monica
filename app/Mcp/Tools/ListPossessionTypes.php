@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List the possession types of the account by name, a page at a time, with their groups and fields.')]
 #[IsReadOnly]
@@ -35,6 +36,7 @@ class ListPossessionTypes extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $maximum = (int) config('monica.api_maximum_items_per_page');

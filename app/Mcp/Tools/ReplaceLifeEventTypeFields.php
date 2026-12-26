@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Replace the field groups, ungrouped fields, or both, of a life event type; a list left out is kept. A field sent with its key keeps its identity; one missing from a sent list is removed.')]
 #[IsReadOnly(false)]
@@ -42,6 +43,7 @@ class ReplaceLifeEventTypeFields extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $field = 'Each field: key (from get-life-event-type-fields; omit if new), label, type (one of: '.implode(', ', array_column(FieldTypeEnum::cases(), 'value')).'), is_required, help_text, settings (object of strings; max_length, min, max, decimals, max_choices, repeat_min, repeat_max are whole numbers; relation_target is contact or entity:{entity type id}), choices (strings).';

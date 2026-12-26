@@ -37,6 +37,7 @@ use Laravel\Mcp\Server\ServerContext;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Transport\JsonRpcRequest;
 use Laravel\Mcp\Transport\JsonRpcResponse;
+use Override;
 use RuntimeException;
 use Throwable;
 
@@ -63,6 +64,7 @@ class RecordedCallTool implements Errable, Method
      *
      * @throws JsonRpcException
      */
+    #[Override]
     public function handle(JsonRpcRequest $request, ServerContext $context): Generator|JsonRpcResponse
     {
         $name = $request->get('name');

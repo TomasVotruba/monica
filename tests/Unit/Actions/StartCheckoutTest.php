@@ -17,6 +17,7 @@ use App\Models\StripeOrder;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Cashier\Checkout;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
@@ -27,6 +28,7 @@ final class StartCheckoutTest extends TestCase
 
     private FakeStripeClient $stripe;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

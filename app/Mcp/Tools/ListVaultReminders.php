@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List every reminder of a vault whatever its date ("what are my reminders"). For the coming days use list-vault-reminder-occurrences.')]
 #[IsReadOnly]
@@ -41,6 +42,7 @@ class ListVaultReminders extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $default = (int) config('monica.api_default_items_per_page');

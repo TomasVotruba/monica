@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Http\Dav;
 
+use Override;
 use Sabre\DAV\Server;
 use Sabre\DAV\ServerPlugin;
 use Sabre\HTTP\RequestInterface;
@@ -19,6 +20,7 @@ use Sabre\HTTP\ResponseInterface;
  */
 class DAVRedirect extends ServerPlugin
 {
+    #[Override]
     public function initialize(Server $server): void
     {
         $server->on('method:GET', [$this, 'httpGet'], 500);

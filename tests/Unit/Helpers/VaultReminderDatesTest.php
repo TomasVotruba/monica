@@ -28,6 +28,7 @@ use App\ViewModels\Vaults\VaultDeadlines;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -39,6 +40,7 @@ final class VaultReminderDatesTest extends TestCase
 
     private Vault $vault;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

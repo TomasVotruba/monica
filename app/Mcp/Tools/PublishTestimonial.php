@@ -16,6 +16,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Admin: record that an approved testimonial is on the website. Publishes nothing itself; update the website by hand first.')]
 #[IsReadOnly(false)]
@@ -28,6 +29,7 @@ class PublishTestimonial extends Tool
     protected string $mirrors = 'api.v1.admin.testimonials.publication.create';
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

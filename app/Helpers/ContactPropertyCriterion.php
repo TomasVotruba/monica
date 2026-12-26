@@ -16,6 +16,7 @@ use App\Enums\FilterValueEnum;
 use App\Models\Contact;
 use App\Models\StructureVersion;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 /**
  * What every contact has, whatever its template: its name, its template, whether it is a favourite
@@ -43,6 +44,7 @@ class ContactPropertyCriterion implements FilterCriterion
     ];
 
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         return match ($condition->criterion) {
@@ -55,6 +57,7 @@ class ContactPropertyCriterion implements FilterCriterion
         };
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         return match ($condition->criterion) {
@@ -65,11 +68,13 @@ class ContactPropertyCriterion implements FilterCriterion
         };
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         return null;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         if ($condition->criterion === FilterCriterionEnum::Name && $this->namePhrase((string) $condition->value, $scope) === '') {
@@ -89,6 +94,7 @@ class ContactPropertyCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $operator = $condition->operator;

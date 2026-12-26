@@ -23,6 +23,7 @@ use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Override;
 
 /**
  * A field of a template, named by its identity and resolved in every version contacts stand on.
@@ -97,6 +98,7 @@ class TemplateFieldCriterion implements FilterCriterion
     }
 
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         $types = array_unique(array_map(fn (FieldIdentity $identity): string => $identity->type->value, $condition->fields));
@@ -104,6 +106,7 @@ class TemplateFieldCriterion implements FilterCriterion
         return count($types) === 1 ? self::operatorsFor($condition->fields[0]->type) : self::PRESENCE_OPERATORS;
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         if (in_array($operator, self::PRESENCE_OPERATORS, true)) {
@@ -121,6 +124,7 @@ class TemplateFieldCriterion implements FilterCriterion
         };
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         if ($condition->fields === []) {
@@ -148,6 +152,7 @@ class TemplateFieldCriterion implements FilterCriterion
         return false;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $types = array_unique(array_map(fn (FieldIdentity $identity): string => $identity->type->value, $condition->fields));
@@ -186,6 +191,7 @@ class TemplateFieldCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $query->where(function (Builder $query) use ($condition, $scope): void {

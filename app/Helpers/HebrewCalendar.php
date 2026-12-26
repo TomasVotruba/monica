@@ -12,6 +12,7 @@ namespace App\Helpers;
 use App\Contracts\CalendarSystem;
 use App\Enums\CalendarSystemEnum;
 use Carbon\CarbonImmutable;
+use Override;
 
 /**
  * The Hebrew calendar, computed from the molad and the postponements of the new year rather than
@@ -35,17 +36,20 @@ class HebrewCalendar implements CalendarSystem
     private const array LONGEST_MONTHS = [1 => 30, 2 => 30, 3 => 30, 4 => 29, 5 => 30, 6 => 30, 7 => 30, 8 => 29, 9 => 30, 10 => 29, 11 => 30, 12 => 29];
 
     /** @return array{CarbonImmutable, CarbonImmutable} */
+    #[Override]
     public function supportedRange(): array
     {
         return [CarbonImmutable::parse(self::FIRST_DAY, 'UTC'), CarbonImmutable::parse(self::LAST_DAY, 'UTC')];
     }
 
+    #[Override]
     public function hasLeapMonths(): bool
     {
         return true;
     }
 
     /** @return list<array{month: int, isLeapMonth: bool, days: int}> */
+    #[Override]
     public function monthsOf(int $year): array
     {
         if ($year < 1 || $year > 9999) {
@@ -79,6 +83,7 @@ class HebrewCalendar implements CalendarSystem
         return $months;
     }
 
+    #[Override]
     public function mayExist(int $month, bool $isLeapMonth, int $day): bool
     {
         if ($isLeapMonth && $month !== 6) {
@@ -96,6 +101,7 @@ class HebrewCalendar implements CalendarSystem
         return $day <= self::LONGEST_MONTHS[$month];
     }
 
+    #[Override]
     public function toGregorian(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         $offset = 0;
@@ -124,6 +130,7 @@ class HebrewCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
         [$first, $last] = $this->supportedRange();
@@ -157,6 +164,7 @@ class HebrewCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function occurrenceIn(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         $isLeapMonth = $isLeapMonth && $this->isLeapYear($year);
@@ -176,6 +184,7 @@ class HebrewCalendar implements CalendarSystem
         return null;
     }
 
+    #[Override]
     public function monthName(int $month, bool $isLeapMonth, ?int $year): string
     {
         if ($month === 6) {
@@ -197,6 +206,7 @@ class HebrewCalendar implements CalendarSystem
         };
     }
 
+    #[Override]
     public function format(CalendarDate $date): string
     {
         if ($date->month === null || $date->day === null) {

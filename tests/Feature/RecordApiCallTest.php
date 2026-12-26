@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Laravel\Mcp\Server\Registrar;
 use Laravel\Passport\Client;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
@@ -42,6 +43,7 @@ final class RecordApiCallTest extends TestCase
 
     private Vault $vault;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

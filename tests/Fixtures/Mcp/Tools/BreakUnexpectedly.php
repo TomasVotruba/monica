@@ -15,6 +15,7 @@ use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
+use Override;
 use RuntimeException;
 
 #[Description('Fail the way a broken action would, with an exception nobody expected.')]
@@ -26,6 +27,7 @@ class BreakUnexpectedly extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [];

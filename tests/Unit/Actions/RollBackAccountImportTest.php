@@ -80,6 +80,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -89,6 +90,7 @@ final class RollBackAccountImportTest extends TestCase
 
     private User $michael;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

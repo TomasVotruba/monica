@@ -20,6 +20,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Report a fault in this MCP server to the instance administrators, only after a tool got in the way and only if the person agrees once told what it contains. Never on your own, to test or to log progress; at most once per task. Describe the fault only: no conversation, no secrets, placeholders such as <contact> or <date> for vault details.')]
 #[IsReadOnly(false)]
@@ -45,6 +46,7 @@ class SubmitFeedback extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

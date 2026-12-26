@@ -18,6 +18,7 @@ use App\Jobs\LogUserAction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
@@ -28,6 +29,7 @@ final class ResumeSubscriptionTest extends TestCase
 
     private FakeStripeClient $stripe;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Write field values of a possession. Only the fields named change; null or an empty string removes a value. Text up to 2,000 characters, date YYYY-MM-DD, yes or no as true or false, choice one of the field’s choices, rating 1 to 5. Nothing is written unless every value fits.')]
 #[IsReadOnly(false)]
@@ -43,6 +44,7 @@ class SetPossessionValues extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

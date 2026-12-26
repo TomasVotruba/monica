@@ -26,6 +26,7 @@ use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -43,6 +44,7 @@ final class ContactCategoryControllerTest extends TestCase
 
     private Field $field;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

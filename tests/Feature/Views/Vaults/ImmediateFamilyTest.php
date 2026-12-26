@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -28,6 +29,7 @@ final class ImmediateFamilyTest extends TestCase
 
     private Contact $michael;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

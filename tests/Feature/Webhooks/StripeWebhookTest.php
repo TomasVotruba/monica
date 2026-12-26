@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Notifications\AccessUnlocked;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\SignedWebhookRequest;
 use Tests\TestCase;
@@ -26,6 +27,7 @@ final class StripeWebhookTest extends TestCase
 
     private const string SECRET = 'whsec_dundermifflin';
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

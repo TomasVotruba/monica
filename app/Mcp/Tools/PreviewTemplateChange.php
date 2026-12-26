@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Preview what change-template-of-records would do, changing nothing: records moving, values set aside or restored, fields and reminders touched. from equal to to moves older versions to the published one. Tell the person the result.')]
 #[IsReadOnly]
@@ -47,6 +48,7 @@ class PreviewTemplateChange extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

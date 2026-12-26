@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('The next Gregorian days a date in a calendar comes round on, by that calendar\'s customs, and its Gregorian equivalent when the year is given.')]
 #[IsReadOnly]
@@ -42,6 +43,7 @@ class ListCalendarOccurrences extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

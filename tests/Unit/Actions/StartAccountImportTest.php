@@ -29,6 +29,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -38,6 +39,7 @@ final class StartAccountImportTest extends TestCase
 
     private User $michael;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

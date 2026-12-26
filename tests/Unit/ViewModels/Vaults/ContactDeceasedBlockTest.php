@@ -22,6 +22,7 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\ContactDeceasedBlock;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -35,6 +36,7 @@ final class ContactDeceasedBlockTest extends TestCase
 
     private Contact $david;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

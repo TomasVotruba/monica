@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Every contact of a vault, a page at a time, with only id, name, partial, archived and deceased; archived ones only when asked. Use it to see everybody or check a person exists.')]
 #[IsReadOnly]
@@ -42,6 +43,7 @@ class ListContactSummaries extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $default = (int) config('monica.api_default_contact_summaries_per_page');

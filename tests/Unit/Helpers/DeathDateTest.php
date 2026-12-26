@@ -15,11 +15,13 @@ use App\Models\Contact;
 use App\Models\FieldValue;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class DeathDateTest extends TestCase
 {
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

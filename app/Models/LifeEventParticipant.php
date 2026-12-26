@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Override;
 
 /**
  * Who was there. A participant is a contact or an entity of the life event's vault, which is why the
@@ -56,6 +57,7 @@ class LifeEventParticipant extends Model
      * A life event is found by the names of who was there, so it is sent to the search engine
      * again whenever somebody joins it or leaves it.
      */
+    #[Override]
     protected static function booted(): void
     {
         $resendTheLifeEvent = function (LifeEventParticipant $participation): void {

@@ -12,6 +12,7 @@ namespace App\Helpers;
 use App\Contracts\CalendarSystem;
 use App\Enums\CalendarSystemEnum;
 use Carbon\CarbonImmutable;
+use Override;
 
 /**
  * The Gregorian calendar as the other calendars see it: what a date is converted to and from. A
@@ -24,17 +25,20 @@ class GregorianCalendar implements CalendarSystem
     private const int LEAP_YEAR = 2024;
 
     /** @return array{CarbonImmutable, CarbonImmutable} */
+    #[Override]
     public function supportedRange(): array
     {
         return [CarbonImmutable::parse('0001-01-01', 'UTC'), CarbonImmutable::parse('9999-12-31', 'UTC')];
     }
 
+    #[Override]
     public function hasLeapMonths(): bool
     {
         return false;
     }
 
     /** @return list<array{month: int, isLeapMonth: bool, days: int}> */
+    #[Override]
     public function monthsOf(int $year): array
     {
         if ($year < 1 || $year > 9999) {
@@ -47,6 +51,7 @@ class GregorianCalendar implements CalendarSystem
         );
     }
 
+    #[Override]
     public function mayExist(int $month, bool $isLeapMonth, int $day): bool
     {
         if ($isLeapMonth || $month < 1 || $month > 12) {
@@ -56,6 +61,7 @@ class GregorianCalendar implements CalendarSystem
         return checkdate($month, $day, self::LEAP_YEAR);
     }
 
+    #[Override]
     public function toGregorian(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         if ($isLeapMonth || $year < 1 || $year > 9999 || ! checkdate($month, $day, $year)) {
@@ -65,11 +71,13 @@ class GregorianCalendar implements CalendarSystem
         return CarbonImmutable::create($year, $month, $day, 0, 0, 0, 'UTC');
     }
 
+    #[Override]
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
         return new CalendarDate(CalendarSystemEnum::Gregorian, $date->year, $date->month, $date->day);
     }
 
+    #[Override]
     public function occurrenceIn(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
         if ($isLeapMonth || $month < 1 || $month > 12) {
@@ -79,11 +87,13 @@ class GregorianCalendar implements CalendarSystem
         return $this->toGregorian($year, $month, false, min($day, CarbonImmutable::create($year, $month, 1)->daysInMonth));
     }
 
+    #[Override]
     public function monthName(int $month, bool $isLeapMonth, ?int $year): string
     {
         return CarbonImmutable::create(self::LEAP_YEAR, $month, 1)->locale(app()->getLocale())->isoFormat('MMMM');
     }
 
+    #[Override]
     public function format(CalendarDate $date): string
     {
         if ($date->month === null || $date->day === null) {

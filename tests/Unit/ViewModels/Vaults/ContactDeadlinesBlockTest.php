@@ -18,6 +18,7 @@ use App\ViewModels\Vaults\ContactDeadlinesBlock;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -31,6 +32,7 @@ final class ContactDeadlinesBlockTest extends TestCase
 
     private Contact $chandler;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

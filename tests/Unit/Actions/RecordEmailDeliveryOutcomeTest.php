@@ -13,6 +13,7 @@ use App\Actions\RecordEmailDeliveryOutcome;
 use App\Enums\EmailDeliveryStatusEnum;
 use App\Models\EmailSent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -20,6 +21,7 @@ final class RecordEmailDeliveryOutcomeTest extends TestCase
 {
     use RefreshDatabase;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Put a contact on another template or published version. Unmatched answers are set aside under Unused answers, not deleted, and their reminders stop. Run preview-contact-template-change first; show the person.')]
 #[IsReadOnly(false)]
@@ -45,6 +46,7 @@ class ChangeContactTemplate extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

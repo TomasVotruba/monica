@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Rename a field of a possession type, change its kind or set its choices. A field that stops being a choice field loses its choices. A removed choice is also removed from every possession holding it, for good.')]
 #[IsReadOnly(false)]
@@ -44,6 +45,7 @@ class UpdatePossessionField extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

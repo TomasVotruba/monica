@@ -14,6 +14,7 @@ use App\Models\Payment;
 use App\Models\User;
 use App\ViewModels\Settings\Account\Billing\InvoicesViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -21,6 +22,7 @@ final class InvoicesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

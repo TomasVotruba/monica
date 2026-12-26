@@ -12,10 +12,12 @@ namespace App\Http\Responses;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Laravel\Passkeys\Contracts\PasskeyDeletedResponse as PasskeyDeletedResponseContract;
+use Override;
 
 class PasskeyDeletedResponse implements PasskeyDeletedResponseContract
 {
     /** @param  Request  $request */
+    #[Override]
     public function toResponse($request): RedirectResponse
     {
         $request->session()->forget('auth.password_confirmed_at');

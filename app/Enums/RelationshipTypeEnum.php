@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\Contracts\Translatable;
+use Override;
 
 enum RelationshipTypeEnum: string implements Translatable
 {
@@ -94,6 +95,7 @@ enum RelationshipTypeEnum: string implements Translatable
     }
 
     /** @return list<string> */
+    #[Override]
     public function translationKeys(): array
     {
         return array_values(array_unique([$this->label(), $this->roleA(), $this->roleB()]));

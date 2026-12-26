@@ -17,6 +17,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -30,6 +31,7 @@ final class ContactRemindersPanelTest extends TestCase
 
     private Contact $michael;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

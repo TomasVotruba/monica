@@ -20,6 +20,7 @@ use App\ViewModels\Vaults\ContactRemindersViewModel;
 use App\ViewModels\Vaults\ReminderRow;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -33,6 +34,7 @@ final class ContactRemindersViewModelTest extends TestCase
 
     private Contact $chandler;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

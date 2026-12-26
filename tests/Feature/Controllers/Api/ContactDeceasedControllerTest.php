@@ -23,6 +23,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -41,6 +42,7 @@ final class ContactDeceasedControllerTest extends TestCase
 
     private Contact $david;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

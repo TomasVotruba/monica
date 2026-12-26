@@ -44,6 +44,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Override;
 use Throwable;
 
 /**
@@ -119,16 +120,19 @@ class WriteAccountImportItem implements SourceFormatVisitor
         }
     }
 
+    #[Override]
     public function visitMonica(): void
     {
         $this->writeAMonicaItem();
     }
 
+    #[Override]
     public function visitMonicaFour(): void
     {
         $this->writeAMonicaFourItem();
     }
 
+    #[Override]
     public function visitVCard(): void
     {
         $card = base64_decode((string) $this->payload('card'), true);

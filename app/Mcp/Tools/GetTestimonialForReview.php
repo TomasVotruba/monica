@@ -16,6 +16,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Admin: read one testimonial with its author, history and what the website may show.')]
 #[IsReadOnly(true)]
@@ -28,6 +29,7 @@ class GetTestimonialForReview extends Tool
     protected string $mirrors = 'api.v1.admin.testimonials.show';
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

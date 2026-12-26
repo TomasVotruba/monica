@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Sabre\DAV\Exception\BadRequest;
 use Sabre\VObject\Reader;
@@ -56,6 +57,7 @@ final class ImportVCardTest extends TestCase
 
     private Vault $vault;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

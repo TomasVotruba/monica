@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Move every non-archived record of a template onto another template or its own published version. Unmatched values are set aside, not deleted, and their reminders pause. Runs in the background (see get-template-change). Run preview-template-change first; show the person.')]
 #[IsReadOnly(false)]
@@ -47,6 +48,7 @@ class ChangeTemplateOfRecords extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

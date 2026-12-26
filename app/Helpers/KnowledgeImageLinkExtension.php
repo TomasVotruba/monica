@@ -14,6 +14,7 @@ use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\ExtensionInterface;
+use Override;
 
 /**
  * Draws an image written in a Knowledge note or a support message as a link
@@ -24,6 +25,7 @@ use League\CommonMark\Extension\ExtensionInterface;
  */
 class KnowledgeImageLinkExtension implements ExtensionInterface
 {
+    #[Override]
     public function register(EnvironmentBuilderInterface $environment): void
     {
         $environment->addEventListener(DocumentParsedEvent::class, $this->replaceImages(...));

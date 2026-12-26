@@ -18,6 +18,7 @@ use App\Models\Field;
 use App\Models\ValueListItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Override;
 
 /**
  * The contact categories a contact holds, read the way {@see Contact::heldCategoriesOf()} reads
@@ -26,11 +27,13 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 class ContactCategoryCriterion implements FilterCriterion
 {
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         return [FilterOperatorEnum::HasAnyOf, FilterOperatorEnum::HasAllOf, FilterOperatorEnum::HasNoneOf, FilterOperatorEnum::HasAny, FilterOperatorEnum::HasNone];
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         return in_array($operator, [FilterOperatorEnum::HasAny, FilterOperatorEnum::HasNone], true)
@@ -38,11 +41,13 @@ class ContactCategoryCriterion implements FilterCriterion
             : FilterValueEnum::Items;
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         return null;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $named = array_values(array_unique(array_map(intval(...), (array) $condition->value)));
@@ -54,6 +59,7 @@ class ContactCategoryCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $named = array_values(array_unique(array_map(intval(...), (array) $condition->value)));

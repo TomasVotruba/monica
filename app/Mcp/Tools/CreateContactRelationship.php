@@ -18,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Link a contact to anybody else with a relationship type; one relationship holds both sides, with no reverse to add. first_name always creates a new person, even if the name exists; to link somebody who exists, such as a child already added to the other parent, pass other_contact.')]
 #[IsReadOnly(false)]
@@ -48,6 +49,7 @@ class CreateContactRelationship extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

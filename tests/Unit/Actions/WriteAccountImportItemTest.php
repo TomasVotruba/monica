@@ -85,6 +85,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Mockery;
+use Override;
 use PDOException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -97,6 +98,7 @@ final class WriteAccountImportItemTest extends TestCase
 
     private User $michael;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

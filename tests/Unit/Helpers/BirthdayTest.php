@@ -14,11 +14,13 @@ use App\Helpers\Birthday;
 use App\Helpers\IslamicCivilCalendar;
 use App\Models\FieldValue;
 use Carbon\CarbonImmutable;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class BirthdayTest extends TestCase
 {
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

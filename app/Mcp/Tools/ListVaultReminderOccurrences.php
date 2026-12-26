@@ -20,6 +20,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('List a vault\'s reminder dates in a window (overdue, today, upcoming) for every contact, group and record, as the dashboard shows. Empty means nothing in the window, not no reminders. kind=birthdays also gives birthdays without a reminder, with the age reached.')]
 #[IsReadOnly]
@@ -43,6 +44,7 @@ class ListVaultReminderOccurrences extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         $default = (int) config('monica.api_default_items_per_page');

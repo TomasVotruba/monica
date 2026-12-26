@@ -15,6 +15,7 @@ use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -46,6 +47,7 @@ final class PaymentControllerTest extends TestCase
         'meta' => ['page', 'per_page', 'total'],
     ];
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

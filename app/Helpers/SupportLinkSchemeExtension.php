@@ -13,6 +13,7 @@ use League\CommonMark\Environment\EnvironmentBuilderInterface;
 use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\ExtensionInterface;
+use Override;
 
 /**
  * Keeps a link in a support message active only when it leads to a web page
@@ -23,6 +24,7 @@ class SupportLinkSchemeExtension implements ExtensionInterface
 {
     private const array ALLOWED_SCHEMES = ['http', 'https', 'mailto'];
 
+    #[Override]
     public function register(EnvironmentBuilderInterface $environment): void
     {
         $environment->addEventListener(DocumentParsedEvent::class, $this->deactivateLinks(...));

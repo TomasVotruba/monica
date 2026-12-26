@@ -18,6 +18,7 @@ use App\Models\User;
 use App\ViewModels\Vaults\ReminderAnswerSummary;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -31,6 +32,7 @@ final class ReminderAnswerSummaryTest extends TestCase
 
     private Reminder $rule;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

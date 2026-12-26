@@ -29,6 +29,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Sabre\VObject\Reader;
 use Tests\Fixtures\Dav\Structure;
@@ -42,6 +43,7 @@ final class AddressBookTest extends TestCase
 
     private string $key;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

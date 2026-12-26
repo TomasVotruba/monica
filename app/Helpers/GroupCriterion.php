@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Override;
 
 /**
  * The groups a contact is a member of, named by their identity so a renamed group keeps its
@@ -24,6 +25,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 class GroupCriterion implements FilterCriterion
 {
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         return [
@@ -35,6 +37,7 @@ class GroupCriterion implements FilterCriterion
         ];
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         return in_array($operator, [FilterOperatorEnum::HasAny, FilterOperatorEnum::HasNone], true)
@@ -42,11 +45,13 @@ class GroupCriterion implements FilterCriterion
             : FilterValueEnum::Items;
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         return null;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $named = array_map(strval(...), (array) $condition->value);
@@ -63,6 +68,7 @@ class GroupCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $named = array_values(array_unique(array_map(strval(...), (array) $condition->value)));

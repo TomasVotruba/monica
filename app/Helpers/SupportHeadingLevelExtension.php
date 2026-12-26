@@ -13,6 +13,7 @@ use League\CommonMark\Environment\EnvironmentBuilderInterface;
 use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 use League\CommonMark\Extension\ExtensionInterface;
+use Override;
 
 /**
  * Moves the headings written in a support message below the screen's own.
@@ -22,6 +23,7 @@ use League\CommonMark\Extension\ExtensionInterface;
  */
 class SupportHeadingLevelExtension implements ExtensionInterface
 {
+    #[Override]
     public function register(EnvironmentBuilderInterface $environment): void
     {
         $environment->addEventListener(DocumentParsedEvent::class, $this->lowerHeadings(...));

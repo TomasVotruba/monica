@@ -15,6 +15,7 @@ use League\CommonMark\Node\Node;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
 use League\CommonMark\Util\HtmlElement;
+use Override;
 use Stringable;
 
 /**
@@ -24,6 +25,7 @@ use Stringable;
  */
 class KnowledgeTaskRenderer implements NodeRendererInterface
 {
+    #[Override]
     public function render(Node $node, ChildNodeRendererInterface $childRenderer): Stringable
     {
         if (! $node instanceof TaskListItemMarker) {

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Helpers;
 
 use App\Enums\CalendarSystemEnum;
+use Override;
 
 /**
  * The Umm al-Qura calendar of Saudi Arabia, 1365 to 1500 AH, from the official month starts as
@@ -159,16 +160,19 @@ class UmmAlQuraCalendar extends LunarTableCalendar
 
     protected const string END = '2077-11-17';
 
+    #[Override]
     protected function calendar(): CalendarSystemEnum
     {
         return CalendarSystemEnum::IslamicUmmAlQura;
     }
 
+    #[Override]
     public function monthName(int $month, bool $isLeapMonth, ?int $year): string
     {
         return new IslamicCivilCalendar()->monthName($month, false, $year);
     }
 
+    #[Override]
     public function format(CalendarDate $date): string
     {
         if ($date->month === null || $date->day === null) {

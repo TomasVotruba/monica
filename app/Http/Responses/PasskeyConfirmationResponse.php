@@ -13,10 +13,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Laravel\Passkeys\Contracts\PasskeyConfirmationResponse as PasskeyConfirmationResponseContract;
+use Override;
 
 class PasskeyConfirmationResponse implements PasskeyConfirmationResponseContract
 {
     /** @param  Request  $request */
+    #[Override]
     public function toResponse($request): JsonResponse|RedirectResponse
     {
         $target = redirect()->intended(route('settings.security.index'));

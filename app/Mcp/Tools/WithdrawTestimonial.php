@@ -21,6 +21,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Withdraw the user\'s testimonial: deleted at once if unpublished; if published, consent is revoked and it waits for an admin to take it off the website.')]
 #[IsReadOnly(false)]
@@ -49,6 +50,7 @@ class WithdrawTestimonial extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [];

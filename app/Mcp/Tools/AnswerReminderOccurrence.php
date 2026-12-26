@@ -19,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+use Override;
 
 #[Description('Record the user\'s own answer for a reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.')]
 #[IsReadOnly(false)]
@@ -46,6 +47,7 @@ class AnswerReminderOccurrence extends Tool
     }
 
     /** @return array<string, Type> */
+    #[Override]
     public function schema(JsonSchema $schema): array
     {
         return [

@@ -18,6 +18,7 @@ use App\Models\LifeEventType;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Override;
 use Throwable;
 
 /**
@@ -27,21 +28,25 @@ use Throwable;
 class LifeEventCriterion implements FilterCriterion
 {
     /** @return list<FilterOperatorEnum> */
+    #[Override]
     public function operators(FilterCondition $condition, FilterScope $scope): array
     {
         return [FilterOperatorEnum::Has, FilterOperatorEnum::DoesNotHave];
     }
 
+    #[Override]
     public function valueKind(FilterCondition $condition, FilterOperatorEnum $operator, FilterScope $scope): FilterValueEnum
     {
         return FilterValueEnum::None;
     }
 
+    #[Override]
     public function incompleteReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         return null;
     }
 
+    #[Override]
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $type = $condition->parameters['type'] ?? null;
@@ -65,6 +70,7 @@ class LifeEventCriterion implements FilterCriterion
     }
 
     /** @param  Builder<Contact>  $query */
+    #[Override]
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
         $events = $this->events($condition, $scope);
