@@ -31,8 +31,8 @@ final class GettingStartedTest extends TestCase
         $this->assertSame('1', $progress->getAttribute('aria-valuenow'));
         $this->assertSame('8', $progress->getAttribute('aria-valuemax'));
         $this->assertSame('1 of 8 completed', $progress->getAttribute('aria-valuetext'));
-        $this->assertNotNull($guide->querySelector('button[aria-label="Minimise the guide"]'));
-        $this->assertNotNull($guide->querySelector('button[aria-label="Hide the guide"]'));
+        $this->assertInstanceOf(Element::class, $guide->querySelector('button[aria-label="Minimise the guide"]'));
+        $this->assertInstanceOf(Element::class, $guide->querySelector('button[aria-label="Hide the guide"]'));
         $this->assertSame('1 of 8 completed', mb_trim($guide->querySelector('[aria-live="polite"]')->textContent));
     }
 
@@ -52,7 +52,7 @@ final class GettingStartedTest extends TestCase
         $guide = $this->guideOf($this->userWithOneStepCompleted(isMinimized: true));
 
         $this->assertNull($guide->querySelector('li'));
-        $this->assertNotNull($guide->querySelector('button[aria-label="Expand the guide"]'));
+        $this->assertInstanceOf(Element::class, $guide->querySelector('button[aria-label="Expand the guide"]'));
         $this->assertStringContainsString('1 of 8 completed', $guide->textContent);
     }
 
